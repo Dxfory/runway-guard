@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Runway Guard · Treasury review</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+<header><div class="container top"><div class="brand"><img src="./mark.svg" width="38" height="38" alt="">Runway Guard</div><span id="mode">Public review · 4.4.7</span></div></header>
+<main class="container">
+<section class="mast">
+  <div><div class="label" id="desk">Treasury operations &nbsp; / &nbsp; Solana</div>
+  <h1>Can we release this payment?</h1></div>
+  <span class="status">Hold for review</span>
+</section>
+<p id="notice" role="status">Opening evidence…</p>
+<section id="operator" hidden>
+ <div class="label" id="job">Local operator</div>
+ <h2 id="progress"></h2><p id="explain"></p>
+ <div class="actions"><button id="start" type="button">Read once</button><button id="watch" type="button" class="secondary">Watch up to 3 reads</button><button id="stop" type="button" class="secondary" hidden>Stop watch</button></div>
+ <div id="outcome"></div><div id="review" hidden>
+  <h3>Inspect the latest receipt</h3>
+  <div class="actions">
+  <select id="intent" aria-label="Review focus"><option value="PAYMENT">Payment authority</option><option value="RISK">Market risk</option><option value="SCOPE">Account scope</option><option value="SOURCES">Sources</option><option value="NEXT">Next step</option></select>
+  <button type="button" id="rule">Inspect with rules</button><button type="button" id="model" class="secondary" hidden>Ask configured model to select a check</button>
+  <button type="button" class="secondary" id="packet">Save private receipt</button></div>
+  <p id="modelstate"></p><p id="insight" aria-live="polite"></p>
+ </div>
+</section>
+<section id="replay" hidden>
+ <div class="hero">
+  <div class="balance">
+   <div class="label">Observed balance · Not a USD valuation</div>
+   <h2><span id="balance"></span> <small>USDC</small></h2>
+   <p id="scope"></p>
+   <div id="pick" aria-label="Recorded read" role="group"></div>
+   <div id="delta" aria-live="polite"></div>
+  </div>
+  <div class="decision">
+   <div class="label">What the evidence supports</div>
+   <ol><li><i>01</i><div><strong>Token quantity</strong><span id="chain"></span></div></li>
+   <li><i>02</i><div><strong>Market value withheld</strong><span>Chain reads alone cannot price the position.</span></div></li>
+   <li><i>03</i><div><strong>Authority unverified</strong><span>No payer mandate or settlement terms on file.</span></div></li></ol>
+  </div>
+ </div>
+ <div class="nav" role="group" aria-label="Review lenses">
+  <button type="button" data-tab="source">Evidence</button>
+  <button type="button" data-tab="market">Market gate</button>
+  <button type="button" data-tab="demand">Funding need</button>
+  <button type="button" data-tab="handoff">Handoff</button>
+ </div>
+ <section class="panel" id="source">
+  <div><div class="label">Source trace</div><h2>What changed?</h2><p id="why"></p>
+  <p id="facts"></p>
+  <a href="https://metadao.fi/companies/credible" rel="noreferrer" target="_blank">Published address reference ↗</a></div>
+  <div><div class="steps" id="steps"></div><p class="tiny">Recorded request latencies exclude spacing between calls. Each block lookup checks a source timestamp.</p></div>
+ </section>
+ <section class="panel" id="market" hidden>
+  <div><div class="label">Decision policy · J1/1</div><h2>What would change the hold?</h2><p>Only a new, aligned observation can establish a price reference. The recorded reads contain no market calls. This is a policy walkthrough, not a live quote.</p><p class="tiny">To exercise the gate, follow the private CoinGecko operator path in the repository README. No API keys go into this page.</p></div>
+  <div id="gates"></div>
+ </section>
+ <section class="panel" id="demand" hidden>
+  <div><div class="label">Your inputs only</div><h2>Size the obligation.</h2><p>Enter a bill or monthly burn in USD. No assumptions about cash coverage, restrictions or the USDC exchange rate.</p><p class="tiny">Not saved. Changing the recorded read resets these fields.</p></div>
+  <div><form id="calc" autocomplete="off"><label>Basis<select name="mode"><option value="BILL">One bill</option><option value="BURN">Monthly burn</option></select></label>
+   <label>Amount · USD<input name="amount" inputmode="decimal" required maxlength="15"></label>
+   <label><span id="term">Days until due · 0–365</span><input name="term" inputmode="numeric" required maxlength="3"></label>
+   <label>Buffer · %<input name="buffer" inputmode="decimal" maxlength="7"></label>
+   <label>Fees · USD<input name="fee" inputmode="decimal" maxlength="15"></label>
+   <label>Reserve · USD<input name="reserve" inputmode="decimal" maxlength="15"></label>
+   <button>Calculate need</button></form><p id="total" role="status"></p></div>
+ </section>
+ <section class="panel" id="handoff" hidden>
+  <div><div class="label">Human review</div><h2>Leave a trail.</h2><p>Draft a request for treasury operations. Download it to review before sharing. Nothing is sent, signed or paid.</p>
+   <label class="remember"><input type="checkbox" id="keep"> Remember steps on this device</label>
+   <p class="tiny">Per read, up to 24 action codes and timestamps for 7 days. Draft text and funding inputs stay out of memory.</p>
+   <div id="events"></div><button id="forget" class="text" type="button">Clear this history</button></div>
+  <div><label for="draft">Reviewer request · editable</label><textarea id="draft" rows="6" maxlength="1200" autocomplete="off" spellcheck="false"></textarea><div class="actions">
+  <button id="download" type="button">Save review note</button><button type="button" class="secondary" id="json">Evidence JSON</button></div>
+  <p class="tiny" id="saved" role="status"></p></div>
+ </section>
+</section>
+<noscript>JavaScript is required to inspect these observations. No wallet connection is needed.</noscript>
+</main>
+<footer class="container"><div>Read-only · Never signs, sends or approves a payment.</div><div>Market integration: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Powered by CoinGecko API</a> · <a href="https://www.geckoterminal.com/" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a></div></footer>
+</body></html>

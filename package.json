@@ -1,0 +1,20 @@
+{
+  "name": "longtail-runway-guard",
+  "version": "4.4.7",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Solana treasury evidence and a separately authorized CoinGecko check. Public review edition.",
+  "engines": {
+    "node": ">=24.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/review.test.mjs",
+    "live": "node src/review/public-launch.mjs --en",
+    "verify:chain": "node src/review/check-public.mjs",
+    "verify:market": "node src/review/check-observation.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7"
+  }
+}
